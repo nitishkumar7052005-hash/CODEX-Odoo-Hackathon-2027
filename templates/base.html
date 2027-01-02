@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PashuMitra | Pet Care{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7f5;
+            color: #26352d;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: #123d2b;
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 35px;
+        }
+
+        .brand-icon {
+            background: #b9f6cf;
+            color: #123d2b;
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand p {
+            color: #b5cfc0;
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .nav-label {
+            color: #91b5a0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 12px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 13px;
+            margin: 5px 0;
+            color: #d4e6da;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .nav-link i {
+            width: 19px;
+            text-align: center;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #276044;
+            color: white;
+        }
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            border-bottom: 1px solid #e8eee9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+        }
+
+        .topbar h3 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .admin {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            background: #d9f4e3;
+            color: #17613b;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .content {
+            padding: 32px 35px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #183d2b;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #819087;
+            font-size: 13px;
+        }
+
+        .footer {
+            padding: 20px 35px;
+            color: #87958c;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 72px;
+                padding: 20px 10px;
+            }
+
+            .brand {
+                padding: 5px 4px 30px;
+            }
+
+            .brand h2,
+            .brand p,
+            .nav-label,
+            .nav-link span {
+                display: none;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 15px 5px;
+            }
+
+            .nav-link i {
+                font-size: 17px;
+            }
+
+            .main {
+                margin-left: 72px;
+                width: calc(100% - 72px);
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content {
+                padding: 22px 15px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-paw"></i>
+            </div>
+            <div>
+                <h2>PashuMitra</h2>
+                <p>Pet Care Management</p>
+            </div>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <a href="/" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/doctors-page" class="nav-link">
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>Doctors</span>
+        </a>
+
+        <a href="/appointments-page" class="nav-link">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Appointments</span>
+        </a>
+
+        <a href="/medical-records-page" class="nav-link">
+            <i class="fa-solid fa-file-medical"></i>
+            <span>Medical Records</span>
+        </a>
+
+        <a href="/vaccinations-page" class="nav-link">
+            <i class="fa-solid fa-syringe"></i>
+            <span>Vaccinations</span>
+        </a>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <h3>Pet Care Management System</h3>
+
+            <div class="admin">
+                <div class="avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <span>Administrator</span>
+            </div>
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="footer">
+            © 2027 PashuMitra. All rights reserved.
+        </footer>
+    </main>
+
+</div>
+
+{% block extra_js %}{% endblock %}
+</body>
+</html>

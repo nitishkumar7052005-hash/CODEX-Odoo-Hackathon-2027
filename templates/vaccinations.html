@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PashuMitra | Vaccination Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+            color: #26352d;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h1, h2 {
+            color: #174d35;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .back-btn {
+            background: #174d35;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            padding: 11px;
+            border: 1px solid #ccd5cf;
+            border-radius: 6px;
+            font-size: 14px;
+            width: 100%;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn {
+            background: #198754;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+            margin-left: 8px;
+        }
+
+        .edit-btn {
+            background: #ffc107;
+            color: #222;
+            margin: 3px;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            margin: 3px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e5e5;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #174d35;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5faf6;
+        }
+
+        #message {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h1>Vaccination Management</h1>
+            <p>Manage pet vaccination records and schedules.</p>
+        </div>
+
+        <a href="/" class="back-btn">Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+
+        <h2 id="formTitle">Add Vaccination Record</h2>
+
+        <div id="message"></div>
+
+        <form id="vaccinationForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Pet Name *</label>
+                    <input type="text" id="pet_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Owner Name *</label>
+                    <input type="text" id="owner_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Doctor *</label>
+                    <select id="doctor_id" required>
+                        <option value="">Select Doctor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Vaccine Name *</label>
+                    <input type="text" id="vaccine_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Vaccination Date *</label>
+                    <input type="date" id="vaccination_date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Next Due Date</label>
+                    <input type="date" id="next_due_date">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Notes</label>
+                    <textarea id="notes"
+                              placeholder="Enter additional details"></textarea>
+                </div>
+
+                <div class="full-width">
+                    <button type="submit" class="save-btn" id="submitBtn">
+                        Save Vaccination
+                    </button>
+
+                    <button type="button" class="reset-btn" onclick="resetForm()">
+                        Reset
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <div class="card">
+
+        <h2>All Vaccination Records</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Pet</th>
+                        <th>Owner</th>
+                        <th>Doctor</th>
+                        <th>Vaccine</th>
+                        <th>Vaccination Date</th>
+                        <th>Next Due Date</th>
+                        <th>Notes</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="vaccinationsTable">
+                    <tr>
+                        <td colspan="9">Loading records...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    let editingId = null;
+    let vaccinations = [];
+
+    const form = document.getElementById("vaccinationForm");
+    const message = document.getElementById("message");
+
+
+    async function loadDoctors() {
+
+        try {
+
+            const response = await fetch("/doctors");
+
+            if (!response.ok) {
+                throw new Error("Unable to load doctors");
+            }
+
+            const doctors = await response.json();
+
+            const dropdown = document.getElementById("doctor_id");
+
+            dropdown.innerHTML =
+                '<option value="">Select Doctor</option>';
+
+            doctors.forEach(doctor => {
+
+                const option = document.createElement("option");
+
+                option.value = doctor.doctor_id;
+
+                option.textContent =
+                    doctor.doctor_name + " - " + doctor.specialization;
+
+                dropdown.appendChild(option);
+
+            });
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+
+        }
+
+    }
+
+
+    async function loadVaccinations() {
+
+        try {
+
+            const response = await fetch("/vaccinations");
+
+            if (!response.ok) {
+                throw new Error("Unable to load vaccination records");
+            }
+
+            vaccinations = await response.json();
+
+            const table =
+                document.getElementById("vaccinationsTable");
+
+            table.innerHTML = "";
+
+            if (vaccinations.length === 0) {
+
+                table.innerHTML =
+                    '<tr><td colspan="9">No vaccination records found.</td></tr>';
+
+                return;
+
+            }
+
+            vaccinations.forEach(record => {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    record.vaccination_id,
+                    record.pet_name,
+                    record.owner_name,
+                    record.doctor_name,
+                    record.vaccine_name,
+                    record.vaccination_date,
+                    record.next_due_date || "-",
+                    record.notes || "-"
+                ];
+
+                values.forEach(value => {
+
+                    const cell = document.createElement("td");
+
+                    cell.textContent = value ?? "-";
+
+                    row.appendChild(cell);
+
+                });
+
+                const actions = document.createElement("td");
+
+                const editButton = document.createElement("button");
+
+                editButton.textContent = "Edit";
+                editButton.className = "edit-btn";
+
+                editButton.onclick = () =>
+                    editVaccination(record.vaccination_id);
+
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.onclick = () =>
+                    deleteVaccination(record.vaccination_id);
+
+
+                actions.appendChild(editButton);
+                actions.appendChild(deleteButton);
+
+                row.appendChild(actions);
+
+                table.appendChild(row);
+
+            });
+
+        } catch (error) {
+
+            document.getElementById("vaccinationsTable").innerHTML =
+                '<tr><td colspan="9">Error loading vaccination records.</td></tr>';
+
+        }
+
+    }
+
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const data = {
+
+            pet_name: document.getElementById("pet_name").value.trim(),
+
+            owner_name: document.getElementById("owner_name").value.trim(),
+
+            doctor_id: Number(
+                document.getElementById("doctor_id").value
+            ),
+
+            vaccine_name:
+                document.getElementById("vaccine_name").value.trim(),
+
+            vaccination_date:
+                document.getElementById("vaccination_date").value,
+
+            next_due_date:
+                document.getElementById("next_due_date").value || null,
+
+            notes:
+                document.getElementById("notes").value.trim()
+
+        };
+
+
+        const url = editingId
+            ? `/vaccinations/${editingId}`
+            : "/vaccinations";
+
+        const method = editingId ? "PUT" : "POST";
+
+
+        try {
+
+            const response = await fetch(url, {
+
+                method: method,
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(data)
+
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.error ||
+                    result.message ||
+                    "Unable to save vaccination record."
+                );
+
+            }
+
+            showMessage(
+                result.message || "Vaccination record saved successfully!"
+            );
+
+            resetForm();
+
+            loadVaccinations();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+
+        }
+
+    });
+
+
+    function editVaccination(id) {
+
+        const record = vaccinations.find(
+            item => item.vaccination_id === id
+        );
+
+        if (!record) return;
+
+        editingId = id;
+
+        document.getElementById("pet_name").value =
+            record.pet_name;
+
+        document.getElementById("owner_name").value =
+            record.owner_name;
+
+        document.getElementById("doctor_id").value =
+            record.doctor_id;
+
+        document.getElementById("vaccine_name").value =
+            record.vaccine_name;
+
+        document.getElementById("vaccination_date").value =
+            record.vaccination_date;
+
+        document.getElementById("next_due_date").value =
+            record.next_due_date || "";
+
+        document.getElementById("notes").value =
+            record.notes || "";
+
+
+        document.getElementById("formTitle").textContent =
+            "Edit Vaccination Record";
+
+        document.getElementById("submitBtn").textContent =
+            "Update Vaccination";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    async function deleteVaccination(id) {
+
+        if (!confirm(
+            "Are you sure you want to delete this vaccination record?"
+        )) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(`/vaccinations/${id}`, {
+                method: "DELETE"
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.error ||
+                    result.message ||
+                    "Unable to delete vaccination record."
+                );
+
+            }
+
+            showMessage(
+                result.message || "Vaccination record deleted successfully!"
+            );
+
+            loadVaccinations();
+
+        } catch (error) {
+
+            showMessage(error.message, true);
+
+        }
+
+    }
+
+
+    function resetForm() {
+
+        form.reset();
+
+        editingId = null;
+
+        document.getElementById("formTitle").textContent =
+            "Add Vaccination Record";
+
+        document.getElementById("submitBtn").textContent =
+            "Save Vaccination";
+
+    }
+
+
+    function showMessage(text, isError = false) {
+
+        message.textContent = text;
+
+        message.style.color =
+            isError ? "#dc3545" : "#198754";
+
+    }
+
+
+    loadDoctors();
+
+    loadVaccinations();
+
+</script>
+
+</body>
+</html>
