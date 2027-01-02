@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pashu_pet,pashu.pet,model_pashu_pet,base.group_user,1,1,1,1
+access_pashu_kennel,pashu.kennel,model_pashu_kennel,base.group_user,1,1,1,1
+access_pashu_booking,pashu.booking,model_pashu_booking,base.group_user,1,1,1,1
+access_pashu_care_note,pashu.care.note,model_pashu_care_note,base.group_user,1,1,1,1
+access_pashu_doctor,pashu.doctor,model_pashu_doctor,base.group_user,1,1,1,1
+access_pashu_appointment,pashu.appointment,model_pashu_appointment,base.group_user,1,1,1,1
+access_pashu_medical_record,pashu.medical.record,model_pashu_medical_record,base.group_user,1,1,1,1
+access_pashu_vaccination,pashu.vaccination,model_pashu_vaccination,base.group_user,1,1,1,1
+access_pashu_product,pashu.product,model_pashu_product,base.group_user,1,1,1,1
+access_pashu_invoice,pashu.invoice,model_pashu_invoice,base.group_user,1,1,1,1
+access_pashu_invoice_line,pashu.invoice.line,model_pashu_invoice_line,base.group_user,1,1,1,1
